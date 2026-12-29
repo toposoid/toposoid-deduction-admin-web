@@ -282,12 +282,367 @@ EOT
 
 ```bash
 # Deduction
-TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-unit-image-vector-match-web/ {print $1}') bash -c "cd /app/toposoid-deduction-unit-image-vector-match-web && ./get_test_token.sh") && IMAGE_JSON=$(curl -X POST http://localhost:9024/upload -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser","username":"guest","roleId":0,"csrfToken":"'$TOKEN'"}' -F "featureType=1" -F "url=http://images.cocodataset.org/val2017/000000039769.jpg") && URL=$(echo "$IMAGE_JSON" | grep -o '"url": *"[^"]*"' | sed 's/"url": *"\([^"]*\)"/\1/') && FEATURE_ID=$(basename "$URL" .jpg) &&  source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' --data-binary @- <<< "$TARGET_JSON" http://localhost:9003/executeDeduction
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-deduction-admin-web/ {print $1}') bash -c "cd /app/toposoid-deduction-admin-web && ./get_test_token.sh") && IMAGE_JSON=$(curl -X POST http://localhost:9024/upload  -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser","username":"guest","roleId":0,"csrfToken":"'$TOKEN'"}' -F "featureType=1" -F "url=http://images.cocodataset.org/val2017/000000039769.jpg") && URL=$(echo "$IMAGE_JSON" | grep -o '"url": *"[^"]*"' | sed 's/"url": *"\([^"]*\)"/\1/') && FEATURE_ID=$(basename "$URL" .jpg) && source template.sh && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' --data-binary @- <<< "$TARGET_JSON" http://localhost:9003/executeDeduction
 ```
 
 ## Output
 ```json
-
+{
+  "analyzedSentenceObjects": [
+    {
+      "nodeMap": {
+        "4adf4814-455e-426c-a51a-92421559bc73-2": {
+          "localContext": {
+            "domains": {
+              "": ""
+            },
+            "categories": {
+              "": ""
+            },
+            "rangeExpressions": {
+              "": {}
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": []
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "います。",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "います。",
+            "normalizedNameYomi": "いる?居る",
+            "parentId": -1,
+            "isDenialWord": false,
+            "normalizedName": "射る",
+            "currentId": 2,
+            "morphemes": [
+              "動詞,*,母音動詞,基本連用形",
+              "接尾辞,動詞性接尾辞,動詞性接尾辞ます型,基本形",
+              "特殊,句点,*,*"
+            ],
+            "isMainSection": true,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "文末"
+          },
+          "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
+          "nodeId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+          "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73"
+        },
+        "4adf4814-455e-426c-a51a-92421559bc73-1": {
+          "localContext": {
+            "domains": {
+              "": ""
+            },
+            "categories": {
+              "２": "数量"
+            },
+            "rangeExpressions": {
+              "２": {
+                "prefix": "",
+                "quantity": "2",
+                "unit": "匹",
+                "range": "2"
+              }
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": []
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "２匹",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "にひき",
+            "normalizedNameYomi": "にひき",
+            "parentId": 2,
+            "isDenialWord": false,
+            "normalizedName": "２",
+            "currentId": 1,
+            "morphemes": [
+              "名詞,数詞,*,*",
+              "接尾辞,名詞性名詞助数辞,*,*"
+            ],
+            "isMainSection": false,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "無格"
+          },
+          "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
+          "nodeId": "4adf4814-455e-426c-a51a-92421559bc73-1",
+          "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73"
+        },
+        "4adf4814-455e-426c-a51a-92421559bc73-0": {
+          "localContext": {
+            "domains": {
+              "ペット": "家庭・暮らし"
+            },
+            "categories": {
+              "ペット": "動物"
+            },
+            "rangeExpressions": {
+              "": {}
+            },
+            "namedEntities": {},
+            "lang": "ja_JP",
+            "properNouns": {},
+            "knowledgeFeatureReferences": [
+              {
+                "source": "http://images.cocodataset.org/val2017/000000039769.jpg",
+                "url": "http://toposoid-contents-admin-web:9012/contents/temporaryUse/01a2bbf3-8634-7011-b7fa-48748aed7746.jpg",
+                "featureInputType": 0,
+                "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
+                "featureExtendedFields": {},
+                "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73",
+                "featureId": "01a2bbf3-8634-7011-b7fa-48748aed7746",
+                "featureType": 1
+              }
+            ]
+          },
+          "predicateArgumentStructure": {
+            "caseGroupType": 0,
+            "surface": "ペットが",
+            "casePhrase": "",
+            "casePhraseId": "",
+            "modalityType": "-",
+            "dependType": "D",
+            "surfaceYomi": "ぺっとが",
+            "normalizedNameYomi": "ぺっと",
+            "parentId": 2,
+            "isDenialWord": false,
+            "normalizedName": "ペット",
+            "currentId": 0,
+            "morphemes": [
+              "名詞,普通名詞,*,*",
+              "助詞,格助詞,*,*"
+            ],
+            "isMainSection": false,
+            "nodeType": 1,
+            "parallelType": "-",
+            "isConditionalConnection": false,
+            "caseType": "ガ格"
+          },
+          "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
+          "nodeId": "4adf4814-455e-426c-a51a-92421559bc73-0",
+          "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73"
+        }
+      },
+      "edgeList": [
+        {
+          "hasInclusion": false,
+          "dependType": "D",
+          "parallelType": "-",
+          "destinationId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+          "sourceId": "4adf4814-455e-426c-a51a-92421559bc73-1",
+          "logicType": "-",
+          "caseStr": "無格"
+        },
+        {
+          "hasInclusion": false,
+          "dependType": "D",
+          "parallelType": "-",
+          "destinationId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+          "sourceId": "4adf4814-455e-426c-a51a-92421559bc73-0",
+          "logicType": "-",
+          "caseStr": "ガ格"
+        }
+      ],
+      "knowledgeBaseSemiGlobalNode": {
+        "propositionId": "00844155-4f2c-40ae-8935-3c45ea2ad260",
+        "localContextForFeature": {
+          "lang": "ja_JP",
+          "knowledgeFeatureReferences": []
+        },
+        "sentenceType": 1,
+        "documentId": "4adf4814-455e-426c-a51a-92421559bc73",
+        "sentenceId": "4adf4814-455e-426c-a51a-92421559bc73",
+        "sentence": "ペットが２匹います。"
+      },
+      "deductionResult": {
+        "authenticityType": 1,
+        "coveredPropositionEdges": [
+          {
+            "sourceNode": {
+              "terminalSurface": "２匹",
+              "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-1",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bbf3-0dde-762c-b650-fb392a826305-1",
+                  "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "無格"
+                }
+              ]
+            },
+            "destinationNode": {
+              "terminalSurface": "います。",
+              "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": 4,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseBaseMatch",
+                  "nodeId": "01a2bbf3-0dde-762c-b650-fb392a826305-2",
+                  "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "無格"
+                }
+              ]
+            }
+          },
+          {
+            "sourceNode": {
+              "terminalSurface": "ペットが",
+              "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-0",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "01a2bbf3-0de0-799e-838c-9ddd0569e21b",
+                    "featureType": 1,
+                    "similarity": 0.9506547
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseImageMatch",
+                  "nodeId": "01a2bbf3-0de0-799e-838c-9ddd0569e21b",
+                  "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "ガ格"
+                }
+              ]
+            },
+            "destinationNode": {
+              "terminalSurface": "います。",
+              "terminalId": "4adf4814-455e-426c-a51a-92421559bc73-2",
+              "isConfirmed": true,
+              "terminalUrl": "",
+              "matchedKnowledgeNodes": [
+                {
+                  "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+                  "isNegativeMeaning": false,
+                  "featureInfo": {
+                    "featureId": "",
+                    "featureType": -1,
+                    "similarity": -1
+                  },
+                  "nodeType": 1,
+                  "deductionUnit": "ClauseImageMatch",
+                  "nodeId": "01a2bbf3-0dde-762c-b650-fb392a826305-2",
+                  "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+                  "isDenialWord": false,
+                  "caseNameOnEdge": "ガ格"
+                }
+              ]
+            }
+          }
+        ],
+        "evidenceKnowledgeList": [
+          {
+            "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+            "isNegativeMeaning": false,
+            "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+            "deductionUnits": [
+              "EmbeddingSentenceMatch",
+              "EmbeddingSentenceMatch"
+            ],
+            "featureInfoList": [
+              {
+                "featureId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+                "featureType": 0,
+                "similarity": 0.7795893
+              }
+            ]
+          },
+          {
+            "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+            "isNegativeMeaning": false,
+            "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+            "deductionUnits": [
+              "ClauseBaseMatch"
+            ],
+            "featureInfoList": [
+              {
+                "featureId": "",
+                "featureType": 4,
+                "similarity": -1
+              }
+            ]
+          },
+          {
+            "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+            "isNegativeMeaning": true,
+            "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+            "deductionUnits": [
+              "ClauseImageMatch"
+            ],
+            "featureInfoList": [
+              {
+                "featureId": "01a2bbf3-0de0-799e-838c-9ddd0569e21b",
+                "featureType": 1,
+                "similarity": 0.9506547
+              }
+            ]
+          },
+          {
+            "propositionId": "01a2bbf3-0ddc-7e77-93da-61f5b2e335c2",
+            "isNegativeMeaning": true,
+            "sentenceId": "01a2bbf3-0dde-762c-b650-fb392a826305",
+            "deductionUnits": [
+              "ClauseImageMatch"
+            ],
+            "featureInfoList": [
+              {
+                "featureId": "",
+                "featureType": -1,
+                "similarity": -1
+              }
+            ]
+          }
+        ],
+        "deductionPhaseType": 1
+      }
+    }
+  ],
+  "deductionConfiguration": {
+    "actionModeType": 2,
+    "llmModel": "",
+    "llmModelHyperParameters": {},
+    "maxTargetKnowledgeCount": 10
+  }
+}
 ```
 
 ## Json details
